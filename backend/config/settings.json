@@ -1,0 +1,14 @@
+{
+  "upload": {
+    "max_size": 10485760,
+    "allowed_extensions": [".xlsx", ".xls", ".csv", ".pdf", ".txt"],
+    "storage_path": "uploads"
+  },
+  "output": {
+    "storage_path": "outputs"
+  },
+  "session": {
+    "timeout": 3600,
+    "max_history": 50
+  }
+}

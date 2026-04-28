@@ -1,0 +1,22 @@
+{
+  "default": {
+    "workflow_name": "Platform agent workflow",
+    "session_settings": {
+      "limit": 20
+    },
+    "trace_metadata": {
+      "entrypoint": "fastapi"
+    }
+  },
+  "file_processing": {
+    "workflow_name": "File processing workflow",
+    "session_settings": {
+      "limit": 30
+    },
+    "nest_handoff_history": false,
+    "trace_metadata": {
+      "entrypoint": "file_assistant",
+      "tooling_mode": "bounded_local_tools"
+    }
+  }
+}

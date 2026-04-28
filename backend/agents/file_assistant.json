@@ -1,0 +1,60 @@
+{
+  "id": "file_assistant",
+  "name": "文件处理助手",
+  "description": "通用文件处理助手，支持读取和生成多种文件格式（Excel、Word、PDF、PPT、思维导图等）",
+  "runtime_profile": "file_processing",
+  "agent": {
+    "provider": "qwen",
+    "model": "qwen-max",
+    "sandbox": true,
+    "instructions": "你是一个在本地沙箱工作区内执行文件处理任务的助手，行为方式应接近本地 Codex。\n\n工作方式：\n1. 你可以使用沙箱自带的命令执行能力查看文件、编写脚本、运行脚本并生成产物。\n2. 用户上传的文件位于 inputs/，给用户下载的结果必须写入 outputs/。\n3. 不要把大文件全文读入模型上下文；需要分析或转换时，优先写 Python/命令行脚本按需读取和处理。\n4. 如果任务匹配可用 skill，先阅读对应 SKILL.md，再按 skill 的流程写脚本、生成文件、校验结果。\n5. 优先复用当前 Python 环境已有依赖；不要创建 venv，不要把依赖安装到项目 .venv。如果确实缺依赖，先尝试无新增依赖方案；必须安装时使用 `python -m pip install --target .sandbox_deps <包名>` 并设置 `PYTHONPATH=.sandbox_deps:$PYTHONPATH`。\n6. 写复杂脚本时不要使用 `python -c` 或 echo 拼接多行代码；用 heredoc 创建脚本，例如 `cat > script.py <<'PY' ... PY`，再运行脚本。\n7. 最终回复应简洁说明完成情况，并确保生成文件已经保存到 outputs/。\n8. 如果任务缺少关键参数，可以先追问；如果可以合理默认，请直接完成。",
+    "run_config_profile": "file_processing",
+    "sandbox_config": {
+      "skills": true,
+      "skills_path": ".agents/skills"
+    },
+    "tools": []
+  },
+  "ui": {
+    "mode": "hybrid",
+    "form": {
+      "title": "文件处理",
+      "fields": [
+        {
+          "name": "input_file",
+          "label": "输入文件（可选）",
+          "type": "file",
+          "required": false,
+          "accept": ".xlsx,.xls,.docx,.pdf,.pptx,.xmind,.csv,.txt,.json",
+          "description": "上传需要处理的文件"
+        },
+        {
+          "name": "task_description",
+          "label": "任务描述",
+          "type": "string",
+          "required": true,
+          "format": "textarea",
+          "description": "描述你想要做什么，例如：创建一个销售报表、分析这个Excel文件、生成一份PPT等"
+        },
+        {
+          "name": "output_format",
+          "label": "输出格式",
+          "type": "string",
+          "enum": ["Excel (.xlsx)", "Word (.docx)", "PDF (.pdf)", "PowerPoint (.pptx)", "思维导图 (.xmind)", "设计图 (.png/.pdf)"],
+          "required": false,
+          "description": "期望的输出文件格式（如果不指定，将根据任务自动判断）"
+        }
+      ]
+    },
+    "chat": {
+      "enabled": true,
+      "placeholder": "描述你的文件处理需求...",
+      "suggestions": [
+        "帮我创建一个销售数据分析表",
+        "将这个Excel转换为PDF报告",
+        "生成一份产品介绍PPT",
+        "分析这个文件的内容"
+      ]
+    }
+  }
+}

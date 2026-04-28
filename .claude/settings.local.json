@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init *)",
+      "Bash(python *)",
+      "Bash(curl -s http://localhost:8000/docs)",
+      "Bash(curl -s http://localhost:8000/api/agents/)",
+      "Bash(curl -s http://localhost:8000/api/agents/rd_expense_collector)",
+      "Bash(awk '{print $2}')",
+      "Bash(xargs kill *)",
+      "Bash(npm run *)",
+      "Bash(echo \"Frontend PID: $!\" sleep 5)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(pkill *)",
+      "Bash(npm install *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(curl *)",
+      "Bash(tee /tmp/backend.log)",
+      "Bash(grep -r \"def run\" /mnt/d/qgn/code/ai/openai-agents-python/src/agents/*.py)",
+      "Bash(python3 *)",
+      "Bash(find . -name \"*.py\" -type f -exec grep -l \"LitellmModel\" {} \\\\;)"
+    ]
+  }
+}

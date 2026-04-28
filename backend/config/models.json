@@ -1,0 +1,43 @@
+{
+  "providers": {
+    "qwen": {
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_key_env": "QWEN_API_KEY",
+      "models": {
+        "qwen-max": {
+          "id": "qwen-max",
+          "name": "Qwen Max",
+          "context_window": 32000
+        },
+        "qwen-plus": {
+          "id": "qwen-plus",
+          "name": "Qwen Plus",
+          "context_window": 32000
+        },
+        "qwen-turbo": {
+          "id": "qwen-turbo",
+          "name": "Qwen Turbo",
+          "context_window": 8000
+        }
+      }
+    },
+    "openai": {
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "models": {
+        "gpt-4o": {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "context_window": 128000
+        },
+        "gpt-4o-mini": {
+          "id": "gpt-4o-mini",
+          "name": "GPT-4o Mini",
+          "context_window": 128000
+        }
+      }
+    }
+  },
+  "default_provider": "qwen",
+  "default_model": "qwen-max"
+}
