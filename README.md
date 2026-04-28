@@ -25,6 +25,8 @@ openai-agents/
 │   ├── templates/        # Prompt templates
 │   └── .agents/skills/   # Optional local skills for sandboxed agents
 ├── frontend/             # React + Vite frontend
+├── tests/                # Integration and unit tests
+├── docs/                 # Documentation and reports
 ├── .env.example
 ├── pyproject.toml
 └── README.md

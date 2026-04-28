@@ -18,7 +18,9 @@
       "Bash(tee /tmp/backend.log)",
       "Bash(grep -r \"def run\" /mnt/d/qgn/code/ai/openai-agents-python/src/agents/*.py)",
       "Bash(python3 *)",
-      "Bash(find . -name \"*.py\" -type f -exec grep -l \"LitellmModel\" {} \\\\;)"
+      "Bash(find . -name \"*.py\" -type f -exec grep -l \"LitellmModel\" {} \\\\;)",
+      "Bash(git mv *)",
+      "Bash(git add *)"
     ]
   }
 }
